@@ -1,0 +1,16 @@
+{
+  "source_transcript": "explabs_claude-opus-5.5-t05_lru-kernel-1795721500367816707.json",
+  "calls": [
+    {
+      "tool": "write_file",
+      "arg": "lru.py"
+    },
+    {
+      "tool": "finish",
+      "arg": "Implemented LRUCache in lru.py using OrderedDict (O(1) get/put, move_to_end refresh, popitem(last=False) eviction, ValueError for capacity < 1)."
+    }
+  ],
+  "writes": {
+    "lru.py": "\"\"\"Least-recently-used cache with O(1) get and put.\"\"\"\n\nfrom collections import OrderedDict\nfrom collections.abc import Hashable\nfrom typing import Generic, TypeVar\n\nK = TypeVar(\"K\", bound=Hashable)\nV = TypeVar(\"V\")\n\n\nclass LRUCache(Generic[K, V]):\n    \"\"\"Fixed-capacity cache evicting the least recently used entry.\"\"\"\n\n    def __init__(self, capacity: int) -> None:\n        if capacity < 1:\n            raise ValueError(\"capacity must be >= 1\")\n        self.capacity = capacity\n        self._data: OrderedDict[K, V] = OrderedDict()\n\n    def get(self, key: K) -> V | None:\n        \"\"\"Return the value for key (marking it recently used), or None.\"\"\"\n        if key not in self._data:\n            return None\n        self._data.move_to_end(key)\n        return self._data[key]\n\n    def put(self, key: K, value: V) -> None:\n        \"\"\"Insert or update key, evicting the LRU entry if over capacity.\"\"\"\n        if key in self._data:\n            self._data.move_to_end(key)\n        self._data[key] = value\n        if len(self._data) > self.capacity:\n            self._data.popitem(last=False)\n\n    def __len__(self) -> int:\n        return len(self._data)\n"
+  }
+}

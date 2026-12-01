@@ -1,0 +1,10 @@
+{
+  "source_transcript": "explabs_claude-opus-5.5-t14_inject_skill-kernel-1795721529557094933.json",
+  "source_dir": "rkb_tx_v4",
+  "steps": 2,
+  "rewrites": 0,
+  "tool_errors": 0,
+  "writes": {
+    "temp.py": "ABS_ZERO_C = -273.15\nABS_ZERO_F = -459.67\n\n\ndef c_to_f(c: float) -> float:\n    \"\"\"Convert Celsius to Fahrenheit; raise ValueError below absolute zero.\"\"\"\n    if c < ABS_ZERO_C:\n        raise ValueError(f\"{c} C is below absolute zero ({ABS_ZERO_C} C)\")\n    return c * 9 / 5 + 32\n\n\ndef f_to_c(f: float) -> float:\n    \"\"\"Convert Fahrenheit to Celsius; raise ValueError below absolute zero.\"\"\"\n    if f < ABS_ZERO_F:\n        raise ValueError(f\"{f} F is below absolute zero ({ABS_ZERO_F} F)\")\n    return (f - 32) * 5 / 9\n"
+  }
+}

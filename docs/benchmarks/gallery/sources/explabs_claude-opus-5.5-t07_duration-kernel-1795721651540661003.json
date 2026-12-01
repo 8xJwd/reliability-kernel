@@ -1,0 +1,10 @@
+{
+  "source_transcript": "explabs_claude-opus-5.5-t07_duration-kernel-1795721651540661003.json",
+  "source_dir": "rkb_tx_v4",
+  "steps": 2,
+  "rewrites": 0,
+  "tool_errors": 0,
+  "writes": {
+    "dur.py": "import re\n\n_UNITS: dict[str, int] = {\"d\": 86400, \"h\": 3600, \"m\": 60, \"s\": 1}\n_TOKEN = re.compile(r\"(\\d+)([dhms])\", re.IGNORECASE)\n_FULL = re.compile(r\"(?:\\d+[dhms])+\", re.IGNORECASE)\n\n\ndef parse_duration(s: str) -> int:\n    \"\"\"Convert a duration like '1h30m' or '2d4h' to seconds.\"\"\"\n    if not s or not _FULL.fullmatch(s):\n        raise ValueError(f\"invalid duration: {s!r}\")\n    return sum(int(n) * _UNITS[u.lower()] for n, u in _TOKEN.findall(s))\n"
+  }
+}

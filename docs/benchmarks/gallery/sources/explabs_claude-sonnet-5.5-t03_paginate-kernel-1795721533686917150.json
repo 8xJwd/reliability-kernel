@@ -1,0 +1,10 @@
+{
+  "source_transcript": "explabs_claude-sonnet-5.5-t03_paginate-kernel-1795721533686917150.json",
+  "source_dir": "rkb_tx_v4",
+  "steps": 2,
+  "rewrites": 0,
+  "tool_errors": 0,
+  "writes": {
+    "pager.py": "from collections.abc import Sequence\nfrom typing import TypeVar\n\nT = TypeVar(\"T\")\n\n\ndef paginate(items: Sequence[T], page: int, size: int) -> list[T]:\n    \"\"\"Return the items on the 1-indexed ``page`` of the given ``size``.\"\"\"\n    if page < 1 or size < 1:\n        raise ValueError(\"page and size must be >= 1\")\n    start = (page - 1) * size\n    return list(items[start:start + size])\n"
+  }
+}

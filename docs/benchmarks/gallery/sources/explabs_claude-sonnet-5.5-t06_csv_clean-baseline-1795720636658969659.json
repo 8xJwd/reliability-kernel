@@ -1,0 +1,8 @@
+{
+  "source_transcript": "explabs_claude-sonnet-5.5-t06_csv_clean-baseline-1795720636658969659.json",
+  "source_dir": "rkb_tx_v2",
+  "steps": 3,
+  "rewrites": 0,
+  "tool_errors": 0,
+  "writes": {}
+}

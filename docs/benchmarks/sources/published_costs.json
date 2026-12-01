@@ -1,0 +1,19 @@
+{
+  "note": "USD per episode from benchmarks/llm_ab/published/summary_*.md, computed from the published jsonl and gateway list prices at run time. Not re-priced.",
+  "explabs:claude-sonnet-5.5": {
+    "baseline": 0.0085,
+    "kernel": 0.0074
+  },
+  "explabs:gpt-6-sol": {
+    "baseline": 0.0094,
+    "kernel": 0.0085
+  },
+  "explabs:claude-opus-5.5": {
+    "baseline": 0.0208,
+    "kernel": 0.0167
+  },
+  "explabs:gemini-4-neon": {
+    "baseline": 0.0844,
+    "kernel": 0.0542
+  }
+}

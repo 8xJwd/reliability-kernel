@@ -1,0 +1,10 @@
+{
+  "source_transcript": "explabs_gpt-6-sol-t10_flatten-kernel-1795721613371822615.json",
+  "source_dir": "rkb_tx_v4",
+  "steps": 3,
+  "rewrites": 0,
+  "tool_errors": 0,
+  "writes": {
+    "flat.py": "from typing import Any\n\n\ndef flatten(obj: Any, sep: str = '.') -> dict[str, Any]:\n    result: dict[str, Any] = {}\n\n    def visit(value: Any, path: str) -> None:\n        if isinstance(value, dict):\n            if not value and path:\n                result[path] = value\n            for key, child in value.items():\n                child_path = f'{path}{sep}{key}' if path else str(key)\n                visit(child, child_path)\n        elif isinstance(value, list):\n            if not value and path:\n                result[path] = value\n            for index, child in enumerate(value):\n                child_path = f'{path}{sep}{index}' if path else str(index)\n                visit(child, child_path)\n        else:\n            result[path] = value\n\n    visit(obj, '')\n    return result\n"
+  }
+}

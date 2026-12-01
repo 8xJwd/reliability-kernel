@@ -1,0 +1,10 @@
+{
+  "source_transcript": "explabs_gpt-6-sol-t02_slugify-baseline-1795720587599625159.json",
+  "source_dir": "rkb_tx_v2",
+  "steps": 4,
+  "rewrites": 0,
+  "tool_errors": 0,
+  "writes": {
+    "slug.py": "import re\nimport unicodedata\n\n\ndef slugify(text):\n    normalized = unicodedata.normalize('NFKD', text.lower())\n    unaccented = ''.join(char for char in normalized if not unicodedata.combining(char))\n    return re.sub(r'[\\W_]+', '-', unaccented).strip('-')\n"
+  }
+}

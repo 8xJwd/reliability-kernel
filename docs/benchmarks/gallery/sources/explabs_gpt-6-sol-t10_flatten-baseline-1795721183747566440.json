@@ -1,0 +1,10 @@
+{
+  "source_transcript": "explabs_gpt-6-sol-t10_flatten-baseline-1795721183747566440.json",
+  "source_dir": "rkb_tx_v2",
+  "steps": 4,
+  "rewrites": 0,
+  "tool_errors": 0,
+  "writes": {
+    "flat.py": "def flatten(obj, sep='.'):\n    \"\"\"Flatten nested dictionaries and lists into a dictionary of joined paths.\"\"\"\n    result = {}\n\n    def visit(value, path):\n        if isinstance(value, dict):\n            if value:\n                for key, item in value.items():\n                    visit(item, (*path, str(key)))\n                return\n        elif isinstance(value, list):\n            if value:\n                for index, item in enumerate(value):\n                    visit(item, (*path, str(index)))\n                return\n\n        result[sep.join(path)] = value\n\n    visit(obj, ())\n    return result\n"
+  }
+}

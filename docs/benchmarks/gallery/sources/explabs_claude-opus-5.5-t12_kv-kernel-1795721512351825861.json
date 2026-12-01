@@ -1,0 +1,10 @@
+{
+  "source_transcript": "explabs_claude-opus-5.5-t12_kv-kernel-1795721512351825861.json",
+  "source_dir": "rkb_tx_v4",
+  "steps": 2,
+  "rewrites": 0,
+  "tool_errors": 0,
+  "writes": {
+    "kv.py": "def parse_kv(s: str) -> dict[str, str]:\n    \"\"\"Parse 'a=1,b=2=3,flag' into {'a': '1', 'b': '2=3', 'flag': ''}.\n\n    Items are split on the first '='; keys and values are stripped; a missing\n    value becomes ''; empty items are ignored; later keys override earlier ones.\n    \"\"\"\n    result: dict[str, str] = {}\n    for item in s.split(\",\"):\n        if not item.strip():\n            continue\n        key, _, value = item.partition(\"=\")\n        result[key.strip()] = value.strip()\n    return result\n"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "source_transcript": "explabs_gpt-6-sol-t08_dedupe-kernel-1795721471976364585.json",
+  "source_dir": "rkb_tx_v4",
+  "steps": 3,
+  "rewrites": 0,
+  "tool_errors": 0,
+  "writes": {
+    "dd.py": "from collections.abc import Iterable\nfrom typing import TypeVar\n\nT = TypeVar(\"T\")\n\n\ndef dedupe(items: Iterable[T]) -> list[T]:\n    result: list[T] = []\n    for item in items:\n        if not any(existing == item for existing in result):\n            result.append(item)\n    return result\n"
+  }
+}

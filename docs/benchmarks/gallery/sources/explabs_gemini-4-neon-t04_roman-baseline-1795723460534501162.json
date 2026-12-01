@@ -1,0 +1,10 @@
+{
+  "source_transcript": "explabs_gemini-4-neon-t04_roman-baseline-1795723460534501162.json",
+  "source_dir": "rkb_tx_neon2",
+  "steps": 5,
+  "rewrites": 0,
+  "tool_errors": 0,
+  "writes": {
+    "roman.py": "_VALUES = {\n    \"I\": 1,\n    \"V\": 5,\n    \"X\": 10,\n    \"L\": 50,\n    \"C\": 100,\n    \"D\": 500,\n    \"M\": 1000,\n}\n\n_CANONICAL_PARTS = (\n    (1000, \"M\"),\n    (900, \"CM\"),\n    (500, \"D\"),\n    (400, \"CD\"),\n    (100, \"C\"),\n    (90, \"XC\"),\n    (50, \"L\"),\n    (40, \"XL\"),\n    (10, \"X\"),\n    (9, \"IX\"),\n    (5, \"V\"),\n    (4, \"IV\"),\n    (1, \"I\"),\n)\n\n\ndef _int_to_roman(n):\n    parts = []\n    for value, symbol in _CANONICAL_PARTS:\n        count, n = divmod(n, value)\n        if count:\n            parts.append(symbol * count)\n    return \"\".join(parts)\n\n\ndef roman_to_int(s):\n    if not isinstance(s, str) or not s or not s.isascii():\n        raise ValueError(f\"Invalid Roman numeral: {s!r}\")\n\n    upper = s.upper()\n    total = 0\n    length = len(upper)\n    for i, ch in enumerate(upper):\n        val = _VALUES.get(ch)\n        if val is None:\n            raise ValueError(f\"Invalid Roman numeral character: {ch!r}\")\n        if i + 1 < length:\n            next_val = _VALUES.get(upper[i + 1])\n            if next_val is None:\n                raise ValueError(f\"Invalid Roman numeral character: {upper[i + 1]!r}\")\n            if val < next_val:\n                total -= val\n            else:\n                total += val\n        else:\n            total += val\n\n    if not (1 <= total <= 3999) or _int_to_roman(total) != upper:\n        raise ValueError(f\"Invalid Roman numeral: {s!r}\")\n\n    return total\n"
+  }
+}

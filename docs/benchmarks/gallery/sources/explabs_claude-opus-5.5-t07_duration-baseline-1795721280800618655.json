@@ -1,0 +1,10 @@
+{
+  "source_transcript": "explabs_claude-opus-5.5-t07_duration-baseline-1795721280800618655.json",
+  "source_dir": "rkb_tx_v2",
+  "steps": 3,
+  "rewrites": 0,
+  "tool_errors": 0,
+  "writes": {
+    "dur.py": "import re\n\n_UNITS = {'d': 86400, 'h': 3600, 'm': 60, 's': 1}\n_FULL = re.compile(r'(?:\\d+[dhms])+', re.IGNORECASE)\n_PART = re.compile(r'(\\d+)([dhms])', re.IGNORECASE)\n\n\ndef parse_duration(s):\n    \"\"\"Convert a duration string like '1h30m' or '2d4h' to seconds.\n\n    Units: d=86400, h=3600, m=60, s=1 (case-insensitive, any order).\n    Raises ValueError for empty or malformed input.\n    \"\"\"\n    if not isinstance(s, str):\n        raise ValueError(f\"invalid duration: {s!r}\")\n    text = s.strip()\n    if not text or not _FULL.fullmatch(text):\n        raise ValueError(f\"invalid duration: {s!r}\")\n    return sum(int(n) * _UNITS[u.lower()] for n, u in _PART.findall(text))\n"
+  }
+}

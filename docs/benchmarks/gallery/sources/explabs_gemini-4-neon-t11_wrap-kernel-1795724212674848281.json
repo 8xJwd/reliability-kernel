@@ -1,0 +1,10 @@
+{
+  "source_transcript": "explabs_gemini-4-neon-t11_wrap-kernel-1795724212674848281.json",
+  "source_dir": "rkb_tx_neon2",
+  "steps": 2,
+  "rewrites": 0,
+  "tool_errors": 0,
+  "writes": {
+    "wrap.py": "def wrap(text: str, width: int) -> list[str]:\n    \"\"\"Wrap text into lines of at most ``width`` characters.\"\"\"\n    if width < 1:\n        raise ValueError(\"width must be at least 1\")\n\n    words = text.split()\n    if not words:\n        return []\n\n    lines: list[str] = []\n    current = \"\"\n\n    for word in words:\n        parts = [word[i : i + width] for i in range(0, len(word), width)]\n        for part in parts:\n            if not current:\n                current = part\n            elif len(current) + 1 + len(part) <= width:\n                current = f\"{current} {part}\"\n            else:\n                lines.append(current)\n                current = part\n\n    if current:\n        lines.append(current)\n\n    return lines\n"
+  }
+}

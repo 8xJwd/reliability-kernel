@@ -1,0 +1,10 @@
+{
+  "source_transcript": "explabs_gemini-4-neon-t04_roman-kernel-1795723502021425202.json",
+  "source_dir": "rkb_tx_neon2",
+  "steps": 2,
+  "rewrites": 0,
+  "tool_errors": 0,
+  "writes": {
+    "roman.py": "import re\n\n_ROMAN_PATTERN = re.compile(\n    r\"M{0,3}(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})\"\n)\n\n_VALUES: dict[str, int] = {\n    \"I\": 1,\n    \"V\": 5,\n    \"X\": 10,\n    \"L\": 50,\n    \"C\": 100,\n    \"D\": 500,\n    \"M\": 1000,\n}\n\n\ndef roman_to_int(s: str) -> int:\n    \"\"\"Convert a Roman numeral string (1..3999) to an integer.\"\"\"\n    if not s or not s.isascii():\n        raise ValueError(f\"Invalid Roman numeral: {s!r}\")\n\n    upper = s.upper()\n    if _ROMAN_PATTERN.fullmatch(upper) is None:\n        raise ValueError(f\"Invalid Roman numeral: {s!r}\")\n\n    total = 0\n    prev = 0\n    for ch in reversed(upper):\n        val = _VALUES[ch]\n        if val < prev:\n            total -= val\n        else:\n            total += val\n        prev = val\n    return total\n"
+  }
+}

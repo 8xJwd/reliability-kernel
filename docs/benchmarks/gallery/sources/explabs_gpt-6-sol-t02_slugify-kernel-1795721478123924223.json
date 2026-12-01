@@ -1,0 +1,10 @@
+{
+  "source_transcript": "explabs_gpt-6-sol-t02_slugify-kernel-1795721478123924223.json",
+  "source_dir": "rkb_tx_v4",
+  "steps": 3,
+  "rewrites": 0,
+  "tool_errors": 0,
+  "writes": {
+    "slug.py": "import unicodedata\n\n\ndef slugify(text: str) -> str:\n    normalized = unicodedata.normalize(\"NFKD\", text.lower())\n    characters: list[str] = []\n    for character in normalized:\n        if unicodedata.combining(character):\n            continue\n        if character.isalnum():\n            characters.append(character)\n        elif characters and characters[-1] != \"-\":\n            characters.append(\"-\")\n    return \"\".join(characters).rstrip(\"-\")\n"
+  }
+}

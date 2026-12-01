@@ -1,0 +1,10 @@
+{
+  "source_transcript": "explabs_claude-sonnet-5.5-t06_csv_clean-kernel-1795721512057404561.json",
+  "source_dir": "rkb_tx_v4",
+  "steps": 3,
+  "rewrites": 0,
+  "tool_errors": 0,
+  "writes": {
+    "clean.py": "import csv\nimport math\n\n\ndef load_prices(path: str) -> list[tuple[str, float]]:\n    \"\"\"Load (name, price) rows from a `name,price` CSV, skipping invalid rows.\"\"\"\n    rows: list[tuple[str, float]] = []\n    with open(path, encoding=\"utf-8-sig\", newline=\"\") as handle:\n        reader = csv.reader(handle)\n        next(reader, None)  # header\n        for row in reader:\n            if len(row) < 2:\n                continue\n            name = row[0].strip()\n            # An unquoted decimal comma (\"3,50\") is split into extra fields.\n            raw_price = \",\".join(row[1:]).strip().replace(\",\", \".\")\n            if not name:\n                continue\n            try:\n                price = float(raw_price)\n            except ValueError:\n                continue\n            if not math.isfinite(price) or price < 0:\n                continue\n            rows.append((name, price))\n    return rows\n"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "source_transcript": "explabs_gemini-4-neon-t09_account-kernel-1795724136068517726.json",
+  "source_dir": "rkb_tx_neon2",
+  "steps": 2,
+  "rewrites": 0,
+  "tool_errors": 0,
+  "writes": {
+    "bank.py": "from decimal import Decimal, InvalidOperation\n\n\nclass InsufficientFunds(Exception):\n    \"\"\"Raised when attempting to withdraw more than the available balance.\"\"\"\n\n\nclass Account:\n    def __init__(self) -> None:\n        self.balance: Decimal = Decimal(\"0\")\n\n    @staticmethod\n    def _to_positive_decimal(amount: str | int | Decimal) -> Decimal:\n        if isinstance(amount, bool) or not isinstance(amount, (str, int, Decimal)):\n            raise TypeError(\"Amount must be a str, int, or Decimal\")\n        try:\n            value = amount if isinstance(amount, Decimal) else Decimal(amount)\n        except InvalidOperation as exc:\n            raise ValueError(f\"Invalid amount: {amount!r}\") from exc\n        if not value.is_finite() or value <= 0:\n            raise ValueError(\"Amount must be a finite positive number\")\n        return value\n\n    def deposit(self, amount: str | int | Decimal) -> None:\n        value = self._to_positive_decimal(amount)\n        self.balance += value\n\n    def withdraw(self, amount: str | int | Decimal) -> None:\n        value = self._to_positive_decimal(amount)\n        if value > self.balance:\n            raise InsufficientFunds(\"Insufficient funds for withdrawal\")\n        self.balance -= value\n"
+  }
+}

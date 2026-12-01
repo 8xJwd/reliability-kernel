@@ -1,0 +1,19 @@
+{
+  "entries": {
+    "agent:independent-evaluator": {
+      "path": "agents/agents/independent-evaluator.md",
+      "sha256": "sha256:946543f76916c4236a7631d0dbcd9eaa073c9384d36cb3dcfdff9d75ba1f0795"
+    },
+    "skill:reliability-kernel": {
+      "path": "agents/skills/reliability-kernel/SKILL.md",
+      "sha256": "sha256:902404609013ceb284a1ffd1cfbc32e3079df13935aaf962afdbcecf8ab10c6c"
+    },
+    "skill:video-motion-design": {
+      "path": "agents/skills/video-motion-design/SKILL.md",
+      "sha256": "sha256:49ecd63f6f0416cb84a6425756300d40499545b96e69a0bcbabbd743f1a25158"
+    }
+  },
+  "locked_at_utc": "2026-11-28T17:03:46Z",
+  "quarantined": {},
+  "schema_version": "1.0.0"
+}

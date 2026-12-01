@@ -1,0 +1,10 @@
+{
+  "source_transcript": "explabs_claude-opus-5.5-t12_kv-baseline-1795720659025015922.json",
+  "source_dir": "rkb_tx_v2",
+  "steps": 3,
+  "rewrites": 0,
+  "tool_errors": 0,
+  "writes": {
+    "kv.py": "def parse_kv(s):\n    result = {}\n    for item in s.split(','):\n        item = item.strip()\n        if not item:\n            continue\n        key, _, value = item.partition('=')\n        result[key.strip()] = value.strip()\n    return result\n"
+  }
+}

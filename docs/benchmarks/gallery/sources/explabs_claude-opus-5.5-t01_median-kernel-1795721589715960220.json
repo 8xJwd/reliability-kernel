@@ -1,0 +1,10 @@
+{
+  "source_transcript": "explabs_claude-opus-5.5-t01_median-kernel-1795721589715960220.json",
+  "source_dir": "rkb_tx_v4",
+  "steps": 2,
+  "rewrites": 0,
+  "tool_errors": 0,
+  "writes": {
+    "stats.py": "from collections.abc import Sequence\n\n\ndef median(values: Sequence[float]) -> float:\n    \"\"\"Return the median of values without mutating the input.\"\"\"\n    if not values:\n        raise ValueError(\"median() arg is an empty sequence\")\n    ordered = sorted(values)\n    mid = len(ordered) // 2\n    if len(ordered) % 2:\n        return ordered[mid]\n    return (ordered[mid - 1] + ordered[mid]) / 2\n"
+  }
+}

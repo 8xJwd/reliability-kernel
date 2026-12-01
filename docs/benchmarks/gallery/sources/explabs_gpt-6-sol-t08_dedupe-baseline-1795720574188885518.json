@@ -1,0 +1,10 @@
+{
+  "source_transcript": "explabs_gpt-6-sol-t08_dedupe-baseline-1795720574188885518.json",
+  "source_dir": "rkb_tx_v2",
+  "steps": 5,
+  "rewrites": 0,
+  "tool_errors": 0,
+  "writes": {
+    "dd.py": "def dedupe(items):\n    result = []\n    for item in items:\n        if item not in result:\n            result.append(item)\n    return result\n"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "source_transcript": "explabs_gemini-4-neon-t11_wrap-baseline-1795724172613277525.json",
+  "source_dir": "rkb_tx_neon2",
+  "steps": 9,
+  "rewrites": 0,
+  "tool_errors": 0,
+  "writes": {
+    "wrap.py": "def wrap(text, width):\n    if width < 1:\n        raise ValueError(\"width must be at least 1\")\n\n    words = []\n    for word in text.split():\n        if len(word) > width:\n            for i in range(0, len(word), width):\n                words.append(word[i : i + width])\n        else:\n            words.append(word)\n\n    lines = []\n    current = []\n    current_len = 0\n\n    for word in words:\n        if not current:\n            current.append(word)\n            current_len = len(word)\n        elif current_len + 1 + len(word) <= width:\n            current.append(word)\n            current_len += 1 + len(word)\n        else:\n            lines.append(\" \".join(current))\n            current = [word]\n            current_len = len(word)\n\n    if current:\n        lines.append(\" \".join(current))\n\n    return lines\n"
+  }
+}

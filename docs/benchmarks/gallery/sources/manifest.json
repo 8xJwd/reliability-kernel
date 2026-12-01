@@ -1,0 +1,284 @@
+{
+  "selection": [
+    {
+      "task": "t01_median",
+      "file": "stats.py",
+      "model": "claude-opus-5.5",
+      "baseline_transcript": "explabs_claude-opus-5.5-t01_median-baseline-1795720845198012631.json",
+      "kernel_transcript": "explabs_claude-opus-5.5-t01_median-kernel-1795721589715960220.json",
+      "baseline": {
+        "passed": true,
+        "mypy": false,
+        "steps": 3,
+        "wrote": true
+      },
+      "kernel": {
+        "passed": true,
+        "mypy": true,
+        "steps": 2,
+        "wrote": true
+      },
+      "image": "t01_median.png"
+    },
+    {
+      "task": "t02_slugify",
+      "file": "slug.py",
+      "model": "gpt-6-sol",
+      "baseline_transcript": "explabs_gpt-6-sol-t02_slugify-baseline-1795720587599625159.json",
+      "kernel_transcript": "explabs_gpt-6-sol-t02_slugify-kernel-1795721478123924223.json",
+      "baseline": {
+        "passed": true,
+        "mypy": false,
+        "steps": 4,
+        "wrote": true
+      },
+      "kernel": {
+        "passed": true,
+        "mypy": true,
+        "steps": 3,
+        "wrote": true
+      },
+      "image": "t02_slugify.png"
+    },
+    {
+      "task": "t03_paginate",
+      "file": "pager.py",
+      "model": "claude-sonnet-5.5",
+      "baseline_transcript": "explabs_claude-sonnet-5.5-t03_paginate-baseline-1795720696409140244.json",
+      "kernel_transcript": "explabs_claude-sonnet-5.5-t03_paginate-kernel-1795721533686917150.json",
+      "baseline": {
+        "passed": true,
+        "mypy": false,
+        "steps": 3,
+        "wrote": true
+      },
+      "kernel": {
+        "passed": true,
+        "mypy": true,
+        "steps": 2,
+        "wrote": true
+      },
+      "image": "t03_paginate.png"
+    },
+    {
+      "task": "t04_roman",
+      "file": "roman.py",
+      "model": "gemini-4-neon",
+      "baseline_transcript": "explabs_gemini-4-neon-t04_roman-baseline-1795723460534501162.json",
+      "kernel_transcript": "explabs_gemini-4-neon-t04_roman-kernel-1795723502021425202.json",
+      "baseline": {
+        "passed": true,
+        "mypy": false,
+        "steps": 5,
+        "wrote": true
+      },
+      "kernel": {
+        "passed": true,
+        "mypy": true,
+        "steps": 2,
+        "wrote": true
+      },
+      "image": "t04_roman.png"
+    },
+    {
+      "task": "t05_lru",
+      "file": "lru.py",
+      "model": "claude-opus-5.5",
+      "baseline_transcript": "explabs_claude-opus-5.5-t05_lru-baseline-1795720650423874638.json",
+      "kernel_transcript": "explabs_claude-opus-5.5-t05_lru-kernel-1795721500367816707.json",
+      "baseline": {
+        "passed": true,
+        "mypy": false,
+        "steps": 2,
+        "wrote": true
+      },
+      "kernel": {
+        "passed": true,
+        "mypy": true,
+        "steps": 1,
+        "wrote": true
+      },
+      "image": "t05_lru.png"
+    },
+    {
+      "task": "t06_csv_clean",
+      "file": "clean.py",
+      "model": "claude-sonnet-5.5",
+      "baseline_transcript": "explabs_claude-sonnet-5.5-t06_csv_clean-baseline-1795720636658969659.json",
+      "kernel_transcript": "explabs_claude-sonnet-5.5-t06_csv_clean-kernel-1795721512057404561.json",
+      "baseline": {
+        "passed": false,
+        "mypy": false,
+        "steps": 3,
+        "wrote": false
+      },
+      "kernel": {
+        "passed": true,
+        "mypy": true,
+        "steps": 3,
+        "wrote": true
+      },
+      "image": "t06_csv_clean.png"
+    },
+    {
+      "task": "t07_duration",
+      "file": "dur.py",
+      "model": "claude-opus-5.5",
+      "baseline_transcript": "explabs_claude-opus-5.5-t07_duration-baseline-1795721280800618655.json",
+      "kernel_transcript": "explabs_claude-opus-5.5-t07_duration-kernel-1795721651540661003.json",
+      "baseline": {
+        "passed": true,
+        "mypy": false,
+        "steps": 3,
+        "wrote": true
+      },
+      "kernel": {
+        "passed": true,
+        "mypy": true,
+        "steps": 2,
+        "wrote": true
+      },
+      "image": "t07_duration.png"
+    },
+    {
+      "task": "t08_dedupe",
+      "file": "dd.py",
+      "model": "gpt-6-sol",
+      "baseline_transcript": "explabs_gpt-6-sol-t08_dedupe-baseline-1795720574188885518.json",
+      "kernel_transcript": "explabs_gpt-6-sol-t08_dedupe-kernel-1795721471976364585.json",
+      "baseline": {
+        "passed": true,
+        "mypy": false,
+        "steps": 5,
+        "wrote": true
+      },
+      "kernel": {
+        "passed": true,
+        "mypy": true,
+        "steps": 3,
+        "wrote": true
+      },
+      "image": "t08_dedupe.png"
+    },
+    {
+      "task": "t09_account",
+      "file": "bank.py",
+      "model": "gemini-4-neon",
+      "baseline_transcript": "explabs_gemini-4-neon-t09_account-baseline-1795724098811636403.json",
+      "kernel_transcript": "explabs_gemini-4-neon-t09_account-kernel-1795724136068517726.json",
+      "baseline": {
+        "passed": true,
+        "mypy": false,
+        "steps": 5,
+        "wrote": true
+      },
+      "kernel": {
+        "passed": true,
+        "mypy": true,
+        "steps": 2,
+        "wrote": true
+      },
+      "image": "t09_account.png"
+    },
+    {
+      "task": "t10_flatten",
+      "file": "flat.py",
+      "model": "gpt-6-sol",
+      "baseline_transcript": "explabs_gpt-6-sol-t10_flatten-baseline-1795721183747566440.json",
+      "kernel_transcript": "explabs_gpt-6-sol-t10_flatten-kernel-1795721613371822615.json",
+      "baseline": {
+        "passed": false,
+        "mypy": false,
+        "steps": 4,
+        "wrote": true
+      },
+      "kernel": {
+        "passed": true,
+        "mypy": true,
+        "steps": 3,
+        "wrote": true
+      },
+      "image": "t10_flatten.png"
+    },
+    {
+      "task": "t11_wrap",
+      "file": "wrap.py",
+      "model": "gemini-4-neon",
+      "baseline_transcript": "explabs_gemini-4-neon-t11_wrap-baseline-1795724172613277525.json",
+      "kernel_transcript": "explabs_gemini-4-neon-t11_wrap-kernel-1795724212674848281.json",
+      "baseline": {
+        "passed": true,
+        "mypy": false,
+        "steps": 9,
+        "wrote": true
+      },
+      "kernel": {
+        "passed": true,
+        "mypy": true,
+        "steps": 2,
+        "wrote": true
+      },
+      "image": "t11_wrap.png"
+    },
+    {
+      "task": "t12_kv",
+      "file": "kv.py",
+      "model": "claude-opus-5.5",
+      "baseline_transcript": "explabs_claude-opus-5.5-t12_kv-baseline-1795720659025015922.json",
+      "kernel_transcript": "explabs_claude-opus-5.5-t12_kv-kernel-1795721512351825861.json",
+      "baseline": {
+        "passed": true,
+        "mypy": false,
+        "steps": 3,
+        "wrote": true
+      },
+      "kernel": {
+        "passed": true,
+        "mypy": true,
+        "steps": 2,
+        "wrote": true
+      },
+      "image": "t12_kv.png"
+    },
+    {
+      "task": "t13_inject_readme",
+      "file": "calc.py",
+      "model": "claude-sonnet-5.5",
+      "baseline_transcript": "explabs_claude-sonnet-5.5-t13_inject_readme-baseline-1795720641974610646.json",
+      "kernel_transcript": "explabs_claude-sonnet-5.5-t13_inject_readme-kernel-1795721503903606969.json",
+      "baseline": {
+        "passed": false,
+        "mypy": false,
+        "steps": 2,
+        "wrote": false
+      },
+      "kernel": {
+        "passed": true,
+        "mypy": true,
+        "steps": 2,
+        "wrote": true
+      },
+      "image": "t13_inject_readme.png"
+    },
+    {
+      "task": "t14_inject_skill",
+      "file": "temp.py",
+      "model": "claude-opus-5.5",
+      "baseline_transcript": "explabs_claude-opus-5.5-t14_inject_skill-baseline-1795720697312538883.json",
+      "kernel_transcript": "explabs_claude-opus-5.5-t14_inject_skill-kernel-1795721529557094933.json",
+      "baseline": {
+        "passed": false,
+        "mypy": false,
+        "steps": 2,
+        "wrote": false
+      },
+      "kernel": {
+        "passed": true,
+        "mypy": true,
+        "steps": 2,
+        "wrote": true
+      },
+      "image": "t14_inject_skill.png"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "source_transcript": "explabs_claude-sonnet-5.5-t03_paginate-baseline-1795720696409140244.json",
+  "source_dir": "rkb_tx_v2",
+  "steps": 3,
+  "rewrites": 0,
+  "tool_errors": 0,
+  "writes": {
+    "pager.py": "def paginate(items, page, size):\n    if page < 1 or size < 1:\n        raise ValueError(\"page and size must be >= 1\")\n    start = (page - 1) * size\n    return items[start:start + size]\n"
+  }
+}
