@@ -220,7 +220,7 @@ flowchart LR
 
 ### Always-On Prompt Budget & Core Modules
 
-`reliability-kernel` uses a **`1,396 B`** always-on contract ([`AGENTS.md`](AGENTS.md) `1,008 B` + [`.agents/rules/rk-core.md`](.agents/rules/rk-core.md) `388 B` + [`CLAUDE.md`](CLAUDE.md)) — cutting unrouted MCP tool schema bloat by **`-93.37%`** (`44,185 B → 2,926 B` Slow-Path, `0 B` Fast-Path).
+`reliability-kernel` uses a **`1,396 B`** always-on core ([`AGENTS.md`](AGENTS.md) `1,008 B` + [`.agents/rules/rk-core.md`](.agents/rules/rk-core.md) `388 B`; **`1,407 B`** total including [`CLAUDE.md`](CLAUDE.md) `11 B` `@AGENTS.md`) — cutting unrouted MCP tool schema bloat by **`-93.37%`** (`44,185 B → 2,926 B` Slow-Path, `0 B` Fast-Path).
 
 ![Security Defense Matrix and Domain Oracles](docs/assets/security_defense_matrix.png)
 
@@ -253,6 +253,8 @@ flowchart LR
 | **P9 AST `--mutate` & Anti-Tamper** | **`100.0%` kill** | Weak bounds caught (`17 <= h < 21`), hollow tests & test-stripping diffs blocked, `A->B->A` oscillation, `--explore` |
 | **P10 Zero-Skip & Multiplatform** | **`10 / 10` checks** | Zero-Skip capture/block/unblock/Fast-Path, empty evidence reject, 3-block anti-loop cap, Cursor `permission: deny` (`exit 2`), `writing`/`critical` signoff flags, `dd`/`mkfs`/`shred` block, `cross_server_shadow` hijack detection (`0` FP), `game --hitbox-json` |
 | **P11 Auto-Judge (`rk_judge.py`) & Perf** | **`10.0 / 10` (`110.5 ms`)** | Single-pass `WorkspaceIndex` prunes 3k `node_modules` (`14.13 ms` in-proc, `110.5 ms` hook CLI), catches 6-pillar flaws + `fix_hints`, paired with 8-task hard suite ([`tasks_hard.py`](benchmarks/llm_ab/tasks_hard.py)) |
+
+*(Snapshot latencies shown above come from `python tests/benchmark_ab.py` on Windows; typical re-runs show ±2–5 ms jitter across local subprocesses.)*
 
 ```bash
 python .agents/skills/reliability-kernel/scripts/rk_router.py --preflight --query "<concise task summary>"
